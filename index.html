@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Premium Web Developer</title>
+    <meta name="description" content="World-class, modern, and highly differentiated portfolio website.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- components/navbar.php -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="#hero" class="navbar-brand text-gradient">Yojana.</a>
+            
+            <div class="navbar-menu-wrapper">
+                <div class="navbar-links">
+                    <a href="#about" class="nav-link hoverable">About</a>
+                    <a href="#skills" class="nav-link hoverable">Skills</a>
+                    <a href="#projects" class="nav-link hoverable">Work</a>
+                    <a href="#experience" class="nav-link hoverable">Experience</a>
+                    <a href="#contact" class="nav-link hoverable">Contact</a>
+                </div>
+                
+                <button id="theme-toggle" class="theme-toggle hoverable" aria-label="Toggle Theme">
+                    <i data-lucide="sun" class="sun-icon"></i>
+                    <i data-lucide="moon" class="moon-icon" style="display: none;"></i>
+                </button>
+            </div>
+
+            <button class="mobile-menu-btn" aria-label="Toggle Menu">
+                <i data-lucide="menu" class="menu-icon"></i>
+                <i data-lucide="x" class="close-icon" style="display: none;"></i>
+            </button>
+        </div>
+    </nav>
+
+    <style>
+    .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: var(--z-nav);
+        background: var(--glass-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--glass-border);
+        transition: all 0.3s ease;
+    }
+
+    .navbar-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 80px;
+    }
+
+    .navbar-brand {
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: -0.05em;
+    }
+
+    .navbar-menu-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .navbar-links {
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+    }
+
+    .nav-link {
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: var(--text-muted);
+        transition: color 0.3s ease;
+    }
+
+    .nav-link:hover {
+        color: var(--foreground);
+    }
+
+    .theme-toggle {
+        position: static; 
+        width: 40px;
+        height: 40px;
+    }
+
+    .mobile-menu-btn {
+        display: none;
+        width: 40px;
+        height: 40px;
+        align-items: center;
+        justify-content: center;
+        color: var(--foreground);
+        z-index: 1001; 
+    }
+
+    @media (max-width: 768px) {
+        .mobile-menu-btn {
+            display: flex;
+        }
+        
+        .navbar-menu-wrapper {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            height: 100vh;
+            background: var(--background);
+            border-left: 1px solid var(--glass-border);
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: right 0.3s ease;
+            z-index: 1000;
+            padding: 2rem;
+            box-shadow: -10px 0 30px var(--bg-overlay);
+        }
+
+        .navbar-menu-wrapper.active {
+            right: 0;
+        }
+
+        .navbar-links {
+            flex-direction: column;
+            gap: 2rem;
+            text-align: center;
+            width: 100%;
+        }
+
+        .nav-link {
+            font-size: 1.25rem;
+            display: block;
+            padding: 1rem;
+        }
+
+        .theme-toggle {
+            margin-top: 2rem;
+        }
+    }
+    </style>
+    
+    <main id="smooth-wrapper">
+        <div id="smooth-content">
+            <!-- components/hero.php -->
+            <section id="hero" class="hero-section">
+                <div class="ambient-glow"></div>
+                
+                <div class="container">
+                    <div class="hero-grid">
+                        <div class="hero-content fade-up">
+                            <div class="hero-badge hoverable">
+                                <span class="pulse"></span>
+                                Available for new opportunities
+                            </div>
+
+                            <p class="hero-intro fade-up" style="font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--accent); font-weight: 500;">
+                                Hi, I am Yojana
+                            </p>
+
+                            <h1 class="hero-title">
+                                <div class="line">I architect digital</div>
+                                <div class="line text-gradient">experiences.</div>
+                            </h1>
+
+                            <p class="hero-subtitle">
+                                Not just writing code. I build world-class, premium web applications 
+                                that combine intuitive design with robust engineering.
+                            </p>
+
+                            <div class="hero-actions">
+                                <a href="#projects" class="btn btn-primary hoverable">
+                                    View Work <i data-lucide="arrow-right" style="width: 18px; height: 18px;"></i>
+                                </a>
+                                <a href="#contact" class="btn btn-secondary hoverable">
+                                    Contact Me
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="hero-image-container fade-up">
+                            <div class="image-wrapper glass-panel hoverable">
+                                <img src="assets/images/profile.png" alt="Developer Portrait" class="profile-image">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scroll-indicator fade-up">
+                    <span class="scroll-text">Scroll</span>
+                    <div class="scroll-arrow">
+                        <i data-lucide="chevron-down"></i>
+                    </div>
+                </div>
+            </section>
+
+            <style>
+            .hero-section {
+                position: relative;
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+                padding-top: 10rem;
+            }
+
+            .ambient-glow {
+                position: absolute;
+                top: -10%;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 80vw;
+                height: 80vw;
+                background: radial-gradient(circle, var(--accent-glow) 0%, transparent 60%);
+                opacity: 0.15;
+                filter: blur(100px);
+                z-index: -1;
+                pointer-events: none;
+            }
+
+            .hero-grid {
+                display: grid;
+                grid-template-columns: 1.2fr 1fr;
+                gap: 4rem;
+                align-items: center;
+            }
+
+            .hero-content {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero-image-container {
+                position: relative;
+                display: flex;
+                justify-content: center;
+            }
+
+            .image-wrapper {
+                width: 100%;
+                max-width: 450px;
+                aspect-ratio: 4/5;
+                border-radius: 24px;
+                overflow: hidden;
+                padding: 0.5rem;
+                background: var(--glass-bg);
+                border: 1px solid var(--glass-border);
+                transition: transform 0.5s ease;
+            }
+
+            .image-wrapper:hover {
+                transform: translateY(-10px) rotate(2deg);
+            }
+
+            .profile-image {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 18px;
+                filter: saturate(1.1) contrast(1.05);
+                transition: filter 0.5s ease;
+            }
+
+            .image-wrapper:hover .profile-image {
+                filter: saturate(1.2) contrast(1.1);
+            }
+
+            .hero-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+                padding: 0.5rem 1rem;
+                background: var(--glass-bg);
+                border: 1px solid var(--glass-border);
+                border-radius: 100px;
+                font-size: 0.875rem;
+                margin-bottom: 2rem;
+                backdrop-filter: blur(10px);
+            }
+
+            .pulse {
+                width: 8px;
+                height: 8px;
+                background-color: var(--success);
+                border-radius: 50%;
+                box-shadow: 0 0 10px var(--success);
+                animation: pulsing 2s infinite;
+            }
+
+            @keyframes pulsing {
+                0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+                70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+                100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+            }
+
+            .hero-title {
+                font-size: clamp(3rem, 8vw, 6rem);
+                line-height: 1.1;
+                margin-bottom: 1.5rem;
+                letter-spacing: -0.04em;
+            }
+
+            .hero-title .line {
+                overflow: hidden;
+            }
+
+            .hero-subtitle {
+                font-size: clamp(1.125rem, 2vw, 1.5rem);
+                color: var(--text-light);
+                line-height: 1.6;
+                max-width: 600px;
+                margin-bottom: 3rem;
+            }
+
+            .hero-actions {
+                display: flex;
+                gap: 1.5rem;
+                align-items: center;
+            }
+
+            .scroll-indicator {
+                position: absolute;
+                bottom: 2rem;
+                left: 50%;
+                transform: translateX(-50%);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+                color: var(--text-lighter);
+            }
+
+            .scroll-text {
+                font-size: 0.75rem;
+                text-transform: uppercase;
+                letter-spacing: 0.2em;
+            }
+
+            .scroll-arrow {
+                animation: bounce 2s infinite;
+            }
+
+            @keyframes bounce {
+                0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+                40% { transform: translateY(-10px); }
+                60% { transform: translateY(-5px); }
+            }
+
+            @media (max-width: 992px) {
+                .hero-grid {
+                    grid-template-columns: 1fr;
+                    text-align: center;
+                    gap: 3rem;
+                }
+                
+                .hero-content {
+                    align-items: center;
+                }
+                
+                .hero-image-container {
+                    order: -1; /* image on top for mobile */
+                }
+            }
+
+            @media (max-width: 768px) {
+                .hero-actions {
+                    flex-direction: column;
+                    width: 100%;
+                }
+                .hero-actions .btn {
+                    width: 100%;
+                    justify-content: center;
+                }
+            }
+            </style>
+
+            <!-- components/about.php -->
+            <section id="about" class="section about-section">
+                <div class="container">
+                    <div class="about-grid">
+                        <div class="about-content fade-up">
+                            <h2 class="about-heading">
+                                Beyond <span class="text-gradient">syntax</span>.
+                            </h2>
+                            <p class="about-paragraph">
+                                My journey isn't just about writing code—it's about understanding 
+                                the intersection of human psychology and digital interfaces. I believe 
+                                that the best applications feel invisible to the user.
+                            </p>
+                            <p class="about-paragraph">
+                                With a background spanning front-end architecture to back-end scalability, 
+                                I bring a holistic approach to product development. I don't just execute; 
+                                I partner with teams to shape the vision and deliver pixel-perfect reality.
+                            </p>
+                        </div>
+
+                        <div class="about-cards">
+                            <div class="glass-panel about-card fade-up hoverable">
+                                <div class="icon-wrapper">
+                                    <i data-lucide="code-2"></i>
+                                </div>
+                                <h3>Clean Architecture</h3>
+                                <p>Scalable, maintainable, and self-documenting codebases.</p>
+                            </div>
+                            
+                            <div class="glass-panel about-card fade-up hoverable" style="transition-delay: 0.1s;">
+                                <div class="icon-wrapper">
+                                    <i data-lucide="zap"></i>
+                                </div>
+                                <h3>Performance First</h3>
+                                <p>Optimized assets, minimal bundles, and fluid 60fps animations.</p>
+                            </div>
+                            
+                            <div class="glass-panel about-card fade-up hoverable" style="transition-delay: 0.2s;">
+                                <div class="icon-wrapper">
+                                    <i data-lucide="cpu"></i>
+                                </div>
+                                <h3>Systems Thinking</h3>
+                                <p>Designing components that work together harmoniously.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <style>
+            .about-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 4rem;
+                align-items: center;
+            }
+
+            .about-heading {
+                font-size: clamp(2.5rem, 5vw, 4rem);
+                margin-bottom: 2rem;
+                line-height: 1.1;
+            }
+
+            .about-paragraph {
+                font-size: 1.125rem;
+                color: var(--text-muted);
+                line-height: 1.7;
+                margin-bottom: 1.5rem;
+            }
+
+            .about-cards {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .about-card {
+                padding: 2rem;
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+                transition: transform 0.3s ease, background 0.3s ease;
+            }
+
+            .about-card:hover {
+                transform: translateX(10px);
+                background: var(--bg-hover);
+            }
+
+            .icon-wrapper {
+                width: 48px;
+                height: 48px;
+                border-radius: 12px;
+                background: var(--accent-light);
+                color: var(--accent);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .about-card h3 {
+                font-size: 1.25rem;
+                margin: 0;
+            }
+
+            .about-card p {
+                color: var(--text-light);
+                margin: 0;
+                line-height: 1.5;
+            }
+
+            @media (max-width: 992px) {
+                .about-grid {
+                    grid-template-columns: 1fr;
+                }
+                
+                .about-card:hover {
+                    transform: translateY(-5px);
+                }
+            }
+            </style>
+
+            <!-- components/skills.php -->
+            <section id="skills" class="section skills-section">
+                <div class="container">
+                    <div class="skills-header fade-up">
+                        <h2 class="skills-heading">Technical Arsenal</h2>
+                        <p class="skills-subtitle">
+                            I leverage the most modern, robust technologies to build scalable solutions.
+                        </p>
+                    </div>
+
+                    <div class="skills-grid">
+                        <div class="glass-panel category-card fade-up hoverable" style="transition-delay: 0s;">
+                            <h3>Frontend</h3>
+                            <div class="tags">
+                                <span class="tag hoverable">HTML5</span>
+                                <span class="tag hoverable">CSS3</span>
+                                <span class="tag hoverable">JavaScript</span>
+                                <span class="tag hoverable">jQuery</span>
+                            </div>
+                        </div>
+                        <div class="glass-panel category-card fade-up hoverable" style="transition-delay: 0.1s;">
+                            <h3>Backend & Database</h3>
+                            <div class="tags">
+                                <span class="tag hoverable">PHP</span>
+                                <span class="tag hoverable">MySQL</span>
+                                <span class="tag hoverable">REST APIs</span>
+                                <span class="tag hoverable">Python</span>
+                            </div>
+                        </div>
+                        <div class="glass-panel category-card fade-up hoverable" style="transition-delay: 0.2s;">
+                            <h3>Design & Tools</h3>
+                            <div class="tags">
+                                <span class="tag hoverable">Figma</span>
+                                <span class="tag hoverable">Git / GitHub</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <style>
+            .skills-section {
+                background: linear-gradient(to bottom, transparent, var(--bg-gradient), transparent);
+            }
+
+            .skills-header {
+                text-align: center;
+                margin-bottom: 4rem;
+            }
+
+            .skills-heading {
+                font-size: clamp(2rem, 4vw, 3rem);
+                margin-bottom: 1rem;
+            }
+
+            .skills-subtitle {
+                color: var(--text-light);
+                max-width: 600px;
+                margin: 0 auto;
+            }
+
+            .skills-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 2rem;
+            }
+
+            .category-card {
+                padding: 2.5rem;
+                transition: transform 0.3s ease;
+            }
+
+            .category-card:hover {
+                transform: translateY(-5px);
+            }
+
+            .category-card h3 {
+                font-size: 1.5rem;
+                margin-bottom: 2rem;
+                border-bottom: 1px solid var(--glass-border);
+                padding-bottom: 1rem;
+            }
+
+            .tags {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.75rem;
+            }
+
+            .tag {
+                padding: 0.5rem 1rem;
+                background: var(--bg-hover);
+                border: 1px solid var(--glass-border);
+                border-radius: 100px;
+                font-size: 0.875rem;
+                transition: all 0.3s ease;
+            }
+
+            .tag:hover {
+                background: var(--bg-active);
+                transform: scale(1.05);
+            }
+            </style>
+
+            <!-- components/projects.php -->
+            <section id="projects" class="section projects-section">
+                <div class="container">
+                    <div class="fade-up">
+                        <h2 class="section-heading">Featured Work</h2>
+                        <p class="section-subtitle">A selection of premium projects showcasing architecture and impact.</p>
+                    </div>
+
+                    <div class="projects-grid">
+                        <div class="project-card fade-up hoverable">
+                            <div class="project-image">
+                                <img src="assets/images/mandir.png" alt="Mahapurush Mandir">
+                                <div class="project-overlay">
+                                    <div style="display: flex; gap: 1rem;">
+                                        <a href="projects/mahapurush-mandir.html" class="btn btn-primary hoverable">View Case Study</a>
+                                        <a href="https://github.com/Yojana014" target="_blank" class="social-link hoverable" style="background: var(--foreground); color: var(--background);"><i data-lucide="github"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h3>Mahapurush Mandir</h3>
+                                <p>A digital platform for Mahapurush Mandir, providing information, event schedules, and resources for devotees.</p>
+                                <div class="project-tags">
+                                    <span>PHP</span>
+                                    <span>HTML/CSS</span>
+                                    <span>JavaScript</span>
+                                    <span>MySQL</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-card fade-up hoverable">
+                            <div class="project-image">
+                                <img src="assets/images/uni.png" alt="UniEventPortal">
+                                <div class="project-overlay">
+                                    <div style="display: flex; gap: 1rem;">
+                                        <a href="projects/unieventportal.html" class="btn btn-primary hoverable">View Case Study</a>
+                                        <a href="https://github.com/Yojana014" target="_blank" class="social-link hoverable" style="background: var(--foreground); color: var(--background);"><i data-lucide="github"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h3>UniEventPortal</h3>
+                                <p>A centralized platform where all colleges can manage their events, and students can discover and register for events across various campuses.</p>
+                                <div class="project-tags">
+                                    <span>PHP</span>
+                                    <span>MySQL</span>
+                                    <span>Event Management</span>
+                                    <span>Student Portal</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-card fade-up hoverable">
+                            <div class="project-image">
+                                <img src="assets/images/ims.png" alt="IMS (Invoice Management System)">
+                                <div class="project-overlay">
+                                    <div style="display: flex; gap: 1rem;">
+                                        <a href="projects/ims.html" class="btn btn-primary hoverable">View Case Study</a>
+                                        <a href="https://github.com/Yojana014" target="_blank" class="social-link hoverable" style="background: var(--foreground); color: var(--background);"><i data-lucide="github"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h3>IMS (Invoice Management System)</h3>
+                                <p>A robust invoice management application that simplifies billing, tracks payments, and generates automated financial reports.</p>
+                                <div class="project-tags">
+                                    <span>PHP</span>
+                                    <span>JavaScript</span>
+                                    <span>MySQL</span>
+                                    <span>Invoicing</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <style>
+            .section-heading {
+                font-size: clamp(2.5rem, 4vw, 3.5rem);
+                margin-bottom: 1rem;
+            }
+
+            .section-subtitle {
+                color: var(--text-light);
+                font-size: 1.125rem;
+                margin-bottom: 4rem;
+            }
+
+            .projects-grid {
+                display: flex;
+                flex-direction: column;
+                gap: 4rem;
+            }
+
+            .project-card {
+                display: grid;
+                grid-template-columns: 1.2fr 1fr;
+                gap: 3rem;
+                align-items: center;
+                background: var(--glass-bg);
+                border: 1px solid var(--glass-border);
+                border-radius: 24px;
+                padding: 2rem;
+                transition: transform 0.3s ease, border-color 0.3s ease;
+            }
+
+            .project-card:hover {
+                border-color: var(--bg-border);
+            }
+
+            .project-image {
+                position: relative;
+                border-radius: 16px;
+                overflow: hidden;
+                aspect-ratio: 16/9;
+            }
+
+            .project-image img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.5s ease;
+            }
+
+            .project-card:hover .project-image img {
+                transform: scale(1.05);
+            }
+
+            .project-overlay {
+                position: absolute;
+                inset: 0;
+                background: var(--bg-overlay);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                opacity: 0;
+                transition: opacity 0.3s ease;
+            }
+
+            .project-card:hover .project-overlay {
+                opacity: 1;
+            }
+
+            .project-info {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .project-info h3 {
+                font-size: 2rem;
+            }
+
+            .project-info p {
+                color: var(--text-muted);
+                line-height: 1.6;
+                font-size: 1.125rem;
+            }
+
+            .project-tags {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            .project-tags span {
+                font-size: 0.875rem;
+                color: var(--accent);
+                background: var(--accent-light);
+                padding: 0.25rem 0.75rem;
+                border-radius: 100px;
+            }
+
+            /* Alternate rows */
+            .project-card:nth-child(even) {
+                grid-template-columns: 1fr 1.2fr;
+            }
+            .project-card:nth-child(even) .project-image {
+                order: 2;
+            }
+            .project-card:nth-child(even) .project-info {
+                order: 1;
+            }
+
+            @media (max-width: 992px) {
+                .project-card, .project-card:nth-child(even) {
+                    grid-template-columns: 1fr;
+                    padding: 1.5rem;
+                }
+                .project-card:nth-child(even) .project-image,
+                .project-card:nth-child(even) .project-info {
+                    order: unset;
+                }
+            }
+            </style>
+
+            <!-- components/experience.php -->
+            <section id="experience" class="section experience-section">
+                <div class="container">
+                    <div class="fade-up">
+                        <h2 class="section-heading">Journey</h2>
+                        <p class="section-subtitle">A timeline of my professional growth and key milestones.</p>
+                    </div>
+
+                    <div class="timeline">
+                        <div class="timeline-item fade-up">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content glass-panel hoverable">
+                                <div class="timeline-header">
+                                    <h3>Full Stack Developer</h3>
+                                    <span class="timeline-period">2025 - Present</span>
+                                </div>
+                                <h4 class="timeline-company">Mahapurush Mandir Trust</h4>
+                                <p>Developed a comprehensive Temple Management System (TMS) for automating daily operations, donations, accounting and financial reporting in Mahapurush Mandir.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item fade-up">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content glass-panel hoverable">
+                                <div class="timeline-header">
+                                    <h3>Web Developer</h3>
+                                    <span class="timeline-period">2023 - 2025</span>
+                                </div>
+                                <h4 class="timeline-company">Freelancer</h4>
+                                <p>Developed a Temple Management System (TMS) for managing temple operations and donations.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item fade-up">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content glass-panel hoverable">
+                                <div class="timeline-header">
+                                    <h3>Web Developer</h3>
+                                    <span class="timeline-period">Present</span>
+                                </div>
+                                <h4 class="timeline-company">Abhishek Zerox & Computer Center</h4>
+                                <p>Developed and Deployed Invoice Management System (IMS) for automating daily operations and financial reporting.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <style>
+            .experience-section {
+                background: var(--background);
+            }
+
+            .timeline {
+                position: relative;
+                max-width: 800px;
+                margin: 0 auto;
+            }
+
+            .timeline::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 24px;
+                height: 100%;
+                width: 2px;
+                background: var(--glass-border);
+            }
+
+            .timeline-item {
+                position: relative;
+                padding-left: 5rem;
+                margin-bottom: 3rem;
+            }
+
+            .timeline-item:last-child {
+                margin-bottom: 0;
+            }
+
+            .timeline-dot {
+                position: absolute;
+                top: 1.5rem;
+                left: 17px;
+                width: 16px;
+                height: 16px;
+                background: var(--accent);
+                border-radius: 50%;
+                box-shadow: 0 0 10px var(--accent-glow);
+                z-index: 1;
+            }
+
+            .timeline-content {
+                padding: 2rem;
+                transition: transform 0.3s ease;
+            }
+
+            .timeline-content:hover {
+                transform: translateX(10px);
+            }
+
+            .timeline-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 0.5rem;
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .timeline-header h3 {
+                font-size: 1.5rem;
+                margin: 0;
+            }
+
+            .timeline-period {
+                color: var(--accent);
+                font-size: 0.875rem;
+                font-weight: 500;
+                background: var(--accent-light);
+                padding: 0.25rem 0.75rem;
+                border-radius: 100px;
+            }
+
+            .timeline-company {
+                font-size: 1.125rem;
+                color: var(--text-strong);
+                margin-bottom: 1rem;
+                font-weight: 500;
+            }
+
+            .timeline-content p {
+                color: var(--text-light);
+                line-height: 1.6;
+                margin: 0;
+            }
+
+            @media (max-width: 768px) {
+                .timeline::before {
+                    left: 14px;
+                }
+                .timeline-item {
+                    padding-left: 3rem;
+                }
+                .timeline-dot {
+                    left: 7px;
+                }
+                .timeline-content {
+                    padding: 1.5rem;
+                }
+            }
+            </style>
+
+            <!-- components/contact.php -->
+            <section id="contact" class="section contact-section">
+                <div class="container">
+                    <div class="contact-grid fade-up">
+                        <div class="contact-info">
+                            <h2 class="section-heading">Let's build something <br/><span class="text-gradient">extraordinary.</span></h2>
+                            <p class="contact-desc">
+                                Whether you have a specific project in mind, or just want to explore possibilities, 
+                                I'm currently open to new opportunities and collaborations.
+                            </p>
+                            
+                            <div class="social-links">
+                                <a href="https://github.com/Yojana014" target="_blank" class="social-link hoverable">
+                                    <i data-lucide="github"></i>
+                                </a>
+                                <a href="#" class="social-link hoverable">
+                                    <i data-lucide="linkedin"></i>
+                                </a>
+                                <a href="#" class="social-link hoverable">
+                                    <i data-lucide="twitter"></i>
+                                </a>
+                                <a href="#" class="social-link hoverable">
+                                    <i data-lucide="facebook"></i>
+                                </a>
+                                <a href="#" class="social-link hoverable">
+                                    <i data-lucide="instagram"></i>
+                                </a>
+                                <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="social-link hoverable">
+                                    <i data-lucide="message-circle"></i>
+                                </a>
+                                <a href="mailto:gawadeyojana010@gmail.com" class="social-link hoverable">
+                                    <i data-lucide="mail"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="contact-form-container glass-panel hoverable">
+                            <form class="contact-form" action="https://formsubmit.co/gawadeyojana010@gmail.com" method="POST">
+                                <div class="form-group">
+                                    <label for="name">Name</label>
+                                    <input type="text" id="name" name="name" required class="hoverable">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="email">Email</label>
+                                    <input type="email" id="email" name="email" required class="hoverable">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="message">Message</label>
+                                    <textarea id="message" name="message" rows="5" required class="hoverable"></textarea>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary hoverable" style="width: 100%;">
+                                    Send Message <i data-lucide="send" style="width: 16px; height: 16px;"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <footer class="footer">
+                    <div class="container">
+                        <div class="footer-content">
+                            <div class="footer-social">
+                                <a href="https://github.com/Yojana014" target="_blank" class="social-link hoverable"><i data-lucide="github"></i></a>
+                                <a href="#" class="social-link hoverable"><i data-lucide="linkedin"></i></a>
+                                <a href="#" class="social-link hoverable"><i data-lucide="twitter"></i></a>
+                                <a href="#" class="social-link hoverable"><i data-lucide="facebook"></i></a>
+                                <a href="#" class="social-link hoverable"><i data-lucide="instagram"></i></a>
+                                <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="social-link hoverable"><i data-lucide="message-circle"></i></a>
+                                <a href="mailto:gawadeyojana010@gmail.com" class="social-link hoverable"><i data-lucide="mail"></i></a>
+                            </div>
+                            <p>&copy; 2026 Portfolio. Designed & Built with precision.</p>
+                        </div>
+                    </div>
+                </footer>
+            </section>
+
+            <style>
+            .contact-section {
+                position: relative;
+                padding-bottom: 0; /* Let footer handle bottom padding */
+            }
+
+            .contact-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 4rem;
+                align-items: center;
+                margin-bottom: 6rem;
+            }
+
+            .contact-desc {
+                color: var(--text-muted);
+                font-size: 1.125rem;
+                line-height: 1.6;
+                margin-bottom: 3rem;
+            }
+
+            .social-links {
+                display: flex;
+                gap: 1rem;
+            }
+
+            .social-link {
+                width: 48px;
+                height: 48px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                border: 1px solid var(--glass-border);
+                background: var(--glass-bg);
+                color: var(--foreground);
+                transition: all 0.3s ease;
+            }
+
+            .social-link:hover {
+                background: var(--foreground);
+                color: var(--background);
+                transform: translateY(-5px);
+            }
+
+            .contact-form-container {
+                padding: 3rem;
+            }
+
+            .contact-form {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .form-group {
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .form-group label {
+                font-size: 0.875rem;
+                font-weight: 500;
+                color: var(--text-strong);
+            }
+
+            .form-group input,
+            .form-group textarea {
+                background: var(--bg-hover);
+                border: 1px solid var(--glass-border);
+                border-radius: 8px;
+                padding: 1rem;
+                color: var(--foreground);
+                font-family: var(--font-inter);
+                transition: border-color 0.3s ease, background 0.3s ease;
+            }
+
+            .form-group input:focus,
+            .form-group textarea:focus {
+                outline: none;
+                border-color: var(--accent);
+                background: var(--bg-active);
+            }
+
+            .footer {
+                border-top: 1px solid var(--glass-border);
+                padding: 3rem 0;
+                text-align: center;
+                color: var(--text-medium);
+                font-size: 0.875rem;
+            }
+
+            .footer-content {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 2rem;
+            }
+
+            .footer-social {
+                display: flex;
+                gap: 1.5rem;
+            }
+
+            .footer-social .social-link {
+                width: 40px;
+                height: 40px;
+            }
+
+            @media (max-width: 992px) {
+                .contact-grid {
+                    grid-template-columns: 1fr;
+                }
+                .contact-form-container {
+                    padding: 2rem;
+                }
+            }
+            </style>
+        </div>
+    </main>
+
+    <!-- Main JavaScript -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

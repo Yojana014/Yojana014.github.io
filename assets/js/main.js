@@ -10,7 +10,8 @@ document.addEventListener("DOMContentLoaded", () => {
     gsap.registerPlugin(ScrollTrigger);
 
     initThemeToggle();
-    initLoader();
+    initHeroAnimations();
+    initScrollAnimations();
     initMobileMenu();
 });
 
@@ -83,38 +84,6 @@ function initMobileMenu() {
     });
 }
 
-function initLoader() {
-    let progress = 0;
-    const counter = document.getElementById("loader-counter");
-    const fill = document.getElementById("loader-fill");
-    const loaderScreen = document.getElementById("loading-screen");
-
-    const interval = setInterval(() => {
-        progress += Math.floor(Math.random() * 10) + 1;
-        if (progress > 100) progress = 100;
-
-        counter.innerText = progress + "%";
-        fill.style.width = progress + "%";
-
-        if (progress === 100) {
-            clearInterval(interval);
-            
-            // GSAP Animation to remove loader
-            gsap.to(loaderScreen, {
-                yPercent: -100,
-                opacity: 0,
-                duration: 1,
-                ease: "power4.inOut",
-                delay: 0.5,
-                onComplete: () => {
-                    loaderScreen.style.display = "none";
-                    initHeroAnimations();
-                    initScrollAnimations();
-                }
-            });
-        }
-    }, 40);
-}
 
 function initHeroAnimations() {
     // Only elements present in the hero component will be animated
